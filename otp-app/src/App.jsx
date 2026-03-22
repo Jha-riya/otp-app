@@ -22,14 +22,30 @@ refArr.current[0]?.focus();
   newArr[index] = newValue.slice(-1);
   setInputArr(newArr);    
  newValue && refArr.current[index + 1]?.focus();
+ const submitssionArr =[];
+ newArr.map((value)=>{
+  if(value.length != 0){
+    submitssionArr.push(value);
+  }
+ });
+ if(index === newArr.length -1 && submitssionArr.length === newArr.length){
+  handleSubmission(submitssionArr)
+ }
 
  }
  const handleOnKeyDown = (value,index)=>{
-  console.log(value)
+  if(index===0 ) return;
   if(value.key === 'Backspace'){
-    !value.target.value && refArr.current[index-1].focus();
+  !value.target.value && refArr.current[index-1].focus();
   }
 
+ } 
+ const handleSubmission = (arr)=>{
+  const isAllFilled = arr.every(item => item.trim() !== "");
+  if(isAllFilled){
+    console.log('submitting otp: ', arr)
+  }
+  console.log('arr', arr);
  }
   return (
     <div>
@@ -37,6 +53,7 @@ refArr.current[0]?.focus();
       {inputArr.map((input, index)=>{
       return <input key={index} className='otp-input' type="text"
       value={inputArr[index]}
+      required
       ref={(input)=>(refArr.current[index]= input) }
       onChange={(event)=> {
         handleOnChange(event.target.value, index)
